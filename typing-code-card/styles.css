@@ -1,0 +1,92 @@
+:root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --cyan: #22d3ee;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --sans: system-ui, sans-serif;
+    --mono: monospace;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: var(--bg);
+    font-family: var(--sans);
+    color: var(--text);
+}
+
+.card {
+    width: 330px;
+    background: var(--card);
+    border: 2px solid var(--cyan);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 0 30px color-mix(in srgb, var(--cyan) 25%, transparent);
+}
+
+.bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 18px;
+    background: var(--bg);
+}
+
+.bar span {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--cyan);
+    opacity: 0.7;
+}
+
+.bar span:last-of-type {
+    opacity: 1;
+}
+
+.bar small {
+    margin-left: auto;
+    font-family: var(--mono);
+    color: var(--muted);
+}
+
+.body {
+    padding: 28px 20px;
+}
+
+code {
+    display: inline-flex;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.cyan {
+    color: var(--cyan);
+}
+
+.type {
+    width: 21ch;
+    white-space: nowrap;
+    overflow: hidden;
+    border-right: 3px solid var(--cyan);
+    animation: write 3.5s steps(21) infinite, blink 0.75s step-end infinite;
+}
+
+@keyframes write {
+    0% { width: 0ch; }
+    65%, 100% { width: 21ch; }
+}
+
+@keyframes blink {
+    50% { border-color: transparent; }
+}
