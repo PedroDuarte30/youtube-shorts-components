@@ -1,0 +1,142 @@
+:root {
+  --bg: #0f172a;
+  --panel: #111c33;
+  --cyan: #22d3ee;
+  --line: #1e3a5f;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --sans: system-ui, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: var(--bg);
+    font-family: var(--sans);
+    color: var(--text);
+}
+
+.hud-card {
+    position: relative;
+    width: 320px;
+    padding: 24px;
+    background:
+    linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 24px 24px,
+    var(--panel);
+    background-blend-mode: screen, screen, normal;
+    clip-path: polygon(0 18px, 18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%);
+    display: grid;
+    gap: 22px;
+}
+
+.hud-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+.tag {
+    color: var(--muted);
+}
+
+.ping {
+    color: var(--cyan);
+    font-variant-numeric: tabular-nums;
+}
+
+.hud-core {
+    position: relative;
+    height: 176px;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 4px;
+}
+
+.ring {
+    position: absolute;
+    width: 164px;
+    height: 164px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, var(--cyan) 0 85deg, transparent 85deg 360deg);
+    -webkit-mask: radial-gradient(circle, transparent 71px, #000 72px);
+    mask: radial-gradient(circle, transparent 71px, #000 72px);
+    animation: orbit 3.2s linear infinite;
+}
+
+.reticle {
+    position: absolute;
+    width: 146px;
+    height: 146px;
+    border-radius: 50%;
+    border: 1px dashed var(--line);
+}
+
+.hud-core strong {
+    position: relative;
+    z-index: 1;
+    font-size: 2.3rem;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+}
+
+.hud-core small {
+    position: relative;
+    z-index: 1;
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    color: var(--cyan);
+}
+
+.hud-btn {
+    position: relative;
+    overflow: hidden;
+    padding: 15px 18px;
+    border: 1px solid var(--cyan);
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    cursor: pointer;
+}
+
+.hud-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 30%, var(--cyan) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.55s ease;
+}
+
+.hud-btn:hover::before,
+.hud-btn:focus-visible::before {
+    transform: translateX(120%);
+}
+
+.hud-btn:active {
+    transform: scale(0.97);
+}
+
+.hud-btn span {
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes orbit {
+    to { transform: rotate(360deg); }
+}
